@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Acarajé e Abará do Louro</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="hero-bg">
+      <button id="show-form-btn" class="hero-btn">
+        <span class="logo">Acarajé e Abará do Louro</span>
+        <span class="pedido-agora">Fazer pedido agora</span>
+      </button>
+    </div>
+    <section class="pedido" id="pedido-section" style="display: none">
+      <section class="cardapio">
+        <h2>Cardápio</h2>
+        <div class="itens-cardapio-3col">
+          <!-- Coluna Acarajés -->
+          <div class="coluna-cardapio">
+            <h3>Acarajés</h3>
+            <div
+              class="item-cardapio"
+              data-tipo="Acarajé com camarão"
+              data-preco="5.00"
+            >
+              <img
+                src="/src/img/Acarajé com camarão.jpeg"
+                alt="Acarajé com camarão"
+              />
+              <span>Acarajé com camarão</span>
+              <span class="preco">R$5,00</span>
+            </div>
+            <div
+              class="item-cardapio"
+              data-tipo="Acarajé com moqueca"
+              data-preco="9.00"
+            >
+              <img
+                src="/src/img/Acarajé com moqueca.jpeg"
+                alt="Acarajé com moqueca"
+              />
+              <span>Acarajé com moqueca</span>
+              <span class="preco">R$9,00</span>
+            </div>
+            <div
+              class="item-cardapio"
+              data-tipo="Acarajé sem camarão"
+              data-preco="4.00"
+            >
+              <img
+                src="/src/img/Acarajé sem camarão.jpeg"
+                alt="Acarajé sem camarão"
+              />
+              <span>Acarajé sem camarão</span>
+              <span class="preco">R$4,00</span>
+            </div>
+          </div>
+          <!-- Coluna Abarás -->
+          <div class="coluna-cardapio">
+            <h3>Abarás</h3>
+            <div
+              class="item-cardapio"
+              data-tipo="Abará com camarão"
+              data-preco="5.00"
+            >
+              <img
+                src="/src/img/Abará com camarão.jpeg"
+                alt="Abará com camarão"
+              />
+              <span>Abará com camarão</span>
+              <span class="preco">R$5,00</span>
+            </div>
+            <div
+              class="item-cardapio"
+              data-tipo="Abará com moqueca"
+              data-preco="9.00"
+            >
+              <img
+                src="/src/img/Abará com moqueca.jpeg"
+                alt="Abará com moqueca"
+              />
+              <span>Abará com moqueca</span>
+              <span class="preco">R$9,00</span>
+            </div>
+            <div
+              class="item-cardapio"
+              data-tipo="Abará sem camarão"
+              data-preco="4.00"
+            >
+              <img
+                src="/src/img/Abará sem camarão.jpeg"
+                alt="Abará sem camarão"
+              />
+              <span>Abará sem camarão</span>
+              <span class="preco">R$4,00</span>
+            </div>
+          </div>
+          <!-- Coluna Bebidas -->
+          <div class="coluna-cardapio">
+            <h3>Bebidas</h3>
+            <div class="item-cardapio" data-tipo="Goob 230ml" data-preco="2.00">
+              <img src="/src/img/goob.jpg" alt="Goob 230ml" />
+              <span>Goob 230ml</span>
+              <span class="preco">R$2,00</span>
+            </div>
+            <div
+              class="item-cardapio"
+              data-tipo="Refrigerante 1L Pepsi"
+              data-preco="6.00"
+            >
+              <img src="/src/img/download.jpg" alt="Refrigerante 1L Pepsi" />
+              <span>Refrigerante 1L Pepsi</span>
+              <span class="preco">R$6,00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Modal de adicionais -->
+      <div id="modal-opcoes" class="modal" style="display: none">
+        <div class="modal-content">
+          <span id="modal-close" class="modal-close">&times;</span>
+          <h4 id="modal-item-nome"></h4>
+          <form id="modal-form">
+            <div class="opcoes">
+              <label class="opcao-alinhada"
+                ><input type="checkbox" name="adicionais" value="Pimenta" />
+                Pimenta</label
+              >
+              <label class="opcao-alinhada"
+                ><input type="checkbox" name="adicionais" value="Vatapá" />
+                Vatapá</label
+              >
+              <label class="opcao-alinhada"
+                ><input type="checkbox" name="adicionais" value="Caruru" />
+                Caruru</label
+              >
+              <label class="opcao-alinhada"
+                ><input type="checkbox" name="adicionais" value="Salada" />
+                Salada</label
+              >
+              <label class="opcao-alinhada"
+                ><input type="checkbox" name="adicionais" value="Camarão" />
+                Camarão</label
+              >
+            </div>
+            <label
+              >Observação:
+              <input
+                type="text"
+                name="observacao"
+                id="modal-observacao"
+                maxlength="80"
+                placeholder="Ex: Quero muita pimenta, pouca salada..."
+              />
+            </label>
+            <label
+              >Quantidade:
+              <input
+                type="number"
+                name="qtd"
+                id="modal-qtd"
+                min="1"
+                value="1"
+              />
+            </label>
+            <button type="submit">Adicionar ao pedido</button>
+          </form>
+        </div>
+      </div>
+      <!-- Formulário de pedido -->
+      <form id="order-form">
+        <h3>Seu pedido</h3>
+        <ul id="carrinho"></ul>
+        <div class="total">
+          Taxa de entrega: <span id="taxa-entrega">R$0,00</span><br />
+          Total: <span id="valor-total">R$0,00</span>
+        </div>
+        <label>
+          Nome:
+          <input type="text" name="nome" required />
+        </label>
+        <label>
+          Bairro para entrega:
+          <select name="bairro" id="bairro" required>
+            <option value="">Selecione o bairro</option>
+            <option value="uruguai">Uruguai</option>
+            <option value="massaranduba">Massaranduba</option>
+            <option value="caminho de areia">Caminho de Areia</option>
+            <option value="boa viagem">Boa Viagem</option>
+            <option value="ribeira">Ribeira</option>
+            <option value="monte serrat">Monte Serrat</option>
+            <option value="mangueira">Mangueira</option>
+            <option value="bonfim">Bonfim</option>
+            <option value="jardim cruzeiro">Jardim Cruzeiro</option>
+            <option value="calçada">Calçada</option>
+          </select>
+        </label>
+        <label>
+          Ponto de referência (obrigatório):
+          <input
+            type="text"
+            name="referencia"
+            id="referencia"
+            required
+            placeholder="Ex: Próximo ao mercado, igreja..."
+          />
+        </label>
+        <label>
+          Localização para entrega:
+          <input
+            type="text"
+            name="localizacao"
+            id="localizacao"
+            required
+            placeholder="Ex: Rua, número, complemento"
+          />
+          <button type="button" id="get-location-btn">
+            Usar minha localização
+          </button>
+        </label>
+        <label>
+          Forma de pagamento:
+          <select name="pagamento" id="pagamento" required>
+            <option value="">Selecione</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Pix">Pix</option>
+            <option value="Cartão">Cartão</option>
+          </select>
+        </label>
+        <div
+          id="pix-info"
+          style="
+            display: none;
+            color: #a0522d;
+            font-weight: bold;
+            margin-bottom: 10px;
+          "
+        >
+          Chave Pix: 71993873969<br />
+          Nome: Thiago Reis de Souza
+        </div>
+        <button type="submit">Enviar pedido no WhatsApp</button>
+        <button type="button" id="cancelar-btn">Cancelar</button>
+      </form>
+    </section>
+    <footer>
+      <p>&copy; 2025 Acarajé e Abará do Louro</p>
+    </footer>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

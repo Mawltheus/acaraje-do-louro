@@ -1,0 +1,313 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+body:before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("/src/imG/Possível\ Capa\ 4.jpeg") center/cover no-repeat;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.hero-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-btn {
+  background: rgba(210, 105, 30, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 32px 48px;
+  font-size: 2em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 16px #0003;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.hero-btn:hover {
+  background: rgba(160, 82, 45, 0.7);
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.pedido-agora {
+  font-size: 1em;
+  background: #fff;
+  color: #d2691e;
+  border-radius: 8px;
+  padding: 4px 16px;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.pedido {
+  max-width: 950px;
+  margin: 30px auto 0 auto;
+  background: #fffbeedc;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.cardapio {
+  margin-bottom: 30px;
+}
+.cardapio h2 {
+  text-align: center;
+  color: #d2691e;
+}
+.itens-cardapio-3col {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.coluna-cardapio {
+  flex: 1;
+  min-width: 220px;
+  max-width: 300px;
+}
+.coluna-cardapio h3 {
+  text-align: center;
+  color: #a0522d;
+  margin-bottom: 10px;
+}
+.item-cardapio {
+  background: #fffbe7;
+  border: 1px solid #d2691e;
+  border-radius: 8px;
+  padding: 10px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  justify-content: space-between;
+}
+.item-cardapio:hover {
+  background: #ffe4c4;
+  box-shadow: 0 2px 8px #d2691e33;
+}
+.item-cardapio img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+.item-cardapio .preco {
+  font-weight: bold;
+  color: #d2691e;
+  margin-left: auto;
+}
+
+.pedido form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#carrinho {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
+}
+#carrinho li {
+  background: #fffbe7;
+  border: 1px solid #d2691e;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#carrinho button {
+  background: #d2691e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  margin-left: 10px;
+}
+.total {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #d2691e;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+label {
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+}
+input,
+select {
+  margin-top: 4px;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #d2691e;
+  font-size: 1em;
+}
+button[type="submit"],
+#get-location-btn,
+#cancelar-btn {
+  background: #d2691e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 6px;
+  transition: background 0.2s;
+}
+button[type="submit"]:hover,
+#get-location-btn:hover,
+#cancelar-btn:hover {
+  background: #a0522d;
+}
+footer {
+  text-align: center;
+  color: #a0522d;
+  margin-top: auto;
+  background: transparent;
+  padding: 10px 0 10px 0;
+  border: none;
+  z-index: 2;
+  position: relative;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px 32px;
+  min-width: 300px;
+  max-width: 90vw;
+  position: relative;
+  box-shadow: 0 4px 24px #0003;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-size: 2em;
+  color: #d2691e;
+  cursor: pointer;
+}
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 10px;
+}
+.opcao-alinhada {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+  gap: 6px;
+  position: relative;
+  top: 2px;
+}
+#modal-form input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+#modal-form input[type="number"] {
+  width: 60px;
+}
+#pix-info {
+  background: #fffbe7;
+  border: 1px solid #d2691e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 1em;
+  color: #a0522d;
+  font-weight: bold;
+  word-break: break-all;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .pedido {
+    max-width: 99vw;
+    padding: 8px;
+  }
+  .itens-cardapio-3col {
+    flex-direction: column;
+    gap: 0;
+  }
+  .coluna-cardapio {
+    max-width: 100%;
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 12px 4vw;
+    min-width: 0;
+  }
+  .hero-btn {
+    padding: 18px 10px;
+    font-size: 1.1em;
+  }
+  .item-cardapio img {
+    width: 38px;
+    height: 38px;
+  }
+}

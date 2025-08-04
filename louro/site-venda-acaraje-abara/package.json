@@ -1,0 +1,22 @@
+{
+  "name": "site-venda-acaraje-abara",
+  "version": "1.0.0",
+  "description": "Um site simples para venda de acarajés e abarás.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src",
+    "build": "echo 'Build process not defined yet.'"
+  },
+  "keywords": [
+    "acarajé",
+    "abará",
+    "venda",
+    "site"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
